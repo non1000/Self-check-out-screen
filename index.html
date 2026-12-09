@@ -1,18 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="initial-screen">
-        <h1>Hello and how may you take your order today MamSir</h1>
-        <div class="order">
-            <button>ORDER</button>
-        </div>
-        
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to the store!</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  </head>
+  <body>
+    <div id="initial-screen">
+      <h1>Hello and how may you take your order today MamSir</h1>
+      <div class="order">
+        <button id="order">ORDER</button>
+      </div>
     </div>
-</body>
+    <div class="second-screen hidden" id="screen-two" hidden>
+      <p>type in menu item here ↓</p>
+      <div class="input-container">
+        <input method="GET" type="text" name="item-search" id="item-search" />
+        <ul id="suggestion"></ul>
+      </div>
+      <div class="order">
+        <button>Place order</button>
+      </div>
+    </div>
+    <script>
+      const input = document.getElementById("item-search");
+      const first = document.getElementById("initial-screen");
+      const second = document.getElementById("screen-two");
+      let menu = [];
+
+      fetch("http://127.0.0.1:5000/menu")
+        .then((response) => response.json())
+        .then((data) => {
+          menu = data;
+          console.log(menu);
+        })
+        .catch((err) => console.error(err));
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault(); // Stops accidental form submission
+          console.log("Submitted:", input.value);
+          input.value = "";
+        }
+      });
+      document.getElementById("order").addEventListener("click", () => {
+        if ((second.hidden = true)) {
+          first.hidden = true;
+          second.hidden = false;
+          second.focus();
+        }
+      });
+    </script>
+  </body>
 </html>

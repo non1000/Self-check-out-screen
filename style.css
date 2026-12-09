@@ -9,18 +9,39 @@ body{
     display: flex;
     place-content: center;
 }
+.second-screen{
+    flex-direction: column;
+    gap: 5px;
+}
 .order{
     text-align: right;
     color: black;
     text-align: left;
+}
+.input-container{
+    position: relative;
+}
+ul{
+    position: absolute;
+}
+.second-screen p{
+    font-size: 10px;
 }
 button{
     border: none;
     font-size: 40px;
     font-weight: 500;
     padding: 0 10px;
+    margin-top: 15px;
     cursor: pointer;
     animation: button 2s steps(1) infinite;
+}
+input{
+    width: 200%;
+    background-color: black;
+    border: 1px white solid;
+    height: 30px;
+    color: white;
 }
 
 @keyframes button{
