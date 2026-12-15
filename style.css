@@ -24,6 +24,11 @@ body{
 ul{
     position: absolute;
 }
+li{
+    list-style-type: none;
+    background-color: black;
+    border-bottom: 1px white dotted;
+}
 .second-screen p{
     font-size: 10px;
 }
@@ -42,6 +47,11 @@ input{
     border: 1px white solid;
     height: 30px;
     color: white;
+}
+.total{
+    text-align: right;
+    background-color: white;
+    color: black;
 }
 
 @keyframes button{

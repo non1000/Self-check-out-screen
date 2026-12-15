@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Welcome to the store!</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
   </head>
   <body>
     <div id="initial-screen">
@@ -14,42 +14,84 @@
         <button id="order">ORDER</button>
       </div>
     </div>
-    <div class="second-screen hidden" id="screen-two" hidden>
+    <div class="second-screen" id="screen-two" hidden>
       <p>type in menu item here ↓</p>
       <div class="input-container">
-        <input method="GET" type="text" name="item-search" id="item-search" />
+        <input type="text" name="item-search" id="item-search" />
         <ul id="suggestion"></ul>
+      </div>
+      <div class="total">
+        <h2 id="total"><b>TOTAL $---.--</b></h2>
       </div>
       <div class="order">
         <button>Place order</button>
       </div>
     </div>
+
     <script>
       const input = document.getElementById("item-search");
       const first = document.getElementById("initial-screen");
       const second = document.getElementById("screen-two");
+      const list = document.getElementById("suggestion");
       let menu = [];
-
+      //DECLARATIONS
       fetch("http://127.0.0.1:5000/menu")
+        // flask's hosted address
         .then((response) => response.json())
         .then((data) => {
+          //syntax usually used with fetch method
           menu = data;
+          //accessing the database
           console.log(menu);
         })
         .catch((err) => console.error(err));
 
       input.addEventListener("keydown", (event) => {
+        //keydown is essentially saying when this key is pushed.
         if (event.key === "Enter") {
+          //and this is clarifying what key we're talking about
           event.preventDefault(); // Stops accidental form submission
           console.log("Submitted:", input.value);
+          //input.value is how the thing inside the input is usually put
           input.value = "";
         }
       });
+      input.addEventListener("input", () => {
+        //this means when you type in the input space
+        const lower = input.value.toLowerCase();
+        //what is typed in the input place should be converted to lowercase and read that way
+        const li = document.createElement("li");
+        //create an <li>
+        const match = menu.filter((m) => m.items.toLowerCase().includes(lower));
+        /* make everything in menu.items lower case then
+        filter the menu array gotten from the menu databse 
+        for every object in menu.items that
+        matches with lower*/
+        list.innerHTML = "";
+        if (match.length == 0) {
+        //if the filtering doesn't get any matches
+          li.textContent = "item not in list";
+        //just say this
+          list.appendChild(li);
+          return;
+        }
+
+        match.slice(0, 8).forEach((m) => {
+          const li = document.createElement("li");
+          li.textContent = m.items;
+          li.addEventListener("click", () => {
+            // addItem(m) goes here later
+          });
+          list.appendChild(li);
+        });
+      });
+
+      function addItem(items) {}
       document.getElementById("order").addEventListener("click", () => {
         if ((second.hidden = true)) {
           first.hidden = true;
           second.hidden = false;
-          second.focus();
+          input.focus();
         }
       });
     </script>
