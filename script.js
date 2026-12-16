@@ -4,6 +4,7 @@ const second = document.getElementById("screen-two");
 const list = document.getElementById("suggestion");
 const food = document.getElementById("food-list");
 const total = document.getElementById("total");
+const sound = new Audio('./McDonald’s Beeping Sound Effect  Meme.mp3');
 let menu = [];
 let receipt = [];
 //DECLARATIONS
@@ -93,4 +94,5 @@ document.getElementById("order").addEventListener("click", () => {
   first.hidden = true;
   second.hidden = false;
   input.focus();
+  sound.play()
 });
