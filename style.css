@@ -11,7 +11,8 @@ body{
 }
 .second-screen{
     flex-direction: column;
-    gap: 5px;
+    gap: 15pxpx;
+    width: 40vw;
 }
 .order{
     text-align: right;
@@ -42,11 +43,16 @@ button{
     animation: button 2s steps(1) infinite;
 }
 input{
-    width: 200%;
+    width: 50%;
     background-color: black;
     border: 1px white solid;
     height: 30px;
     color: white;
+    margin-bottom: 10px;
+}
+.row{
+    display: flex;
+    justify-content: space-between;
 }
 .total{
     text-align: right;
@@ -55,12 +61,14 @@ input{
 }
 
 @keyframes button{
+/*keyframes describes the animation */
     0%,100% {background-color: white;}
     50% {background-color: black; color: white;}
 }
 
 button:hover{
     animation: none;
+/*removes animation*/
     background-color: white;
     color: black;
 }

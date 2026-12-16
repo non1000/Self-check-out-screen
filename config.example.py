@@ -1,0 +1,1 @@
+DB_PASSWORD = ""   # copy this file to config.py and fill in your MySQL password
