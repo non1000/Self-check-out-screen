@@ -78,8 +78,11 @@ function render() {
     food.appendChild(row);
   });
       total.textContent = "TOTAL $" + sum.toFixed(2);
-
+      console.log("Receipt before saving:", receipt);
+      sessionStorage.setItem("receipt", JSON.stringify(receipt));
 }
+
+console.log(receipt);
 
 function addItem(text) {
   const typed = text.toLowerCase();

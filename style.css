@@ -17,6 +17,10 @@ body{
     color: black;
     text-align: left;
 }
+.order button a{
+    color: gold;
+    text-decoration: none;
+}
 .input-container{
     position: relative;
 }
