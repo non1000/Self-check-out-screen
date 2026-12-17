@@ -10,8 +10,6 @@ body{
     place-content: center;
 }
 .second-screen{
-    flex-direction: column;
-    gap: 15pxpx;
     width: 40vw;
 }
 .order{
@@ -31,7 +29,7 @@ li{
     border-bottom: 1px white dotted;
 }
 .second-screen p{
-    font-size: 10px;
+    font-size: 0.5rem;
 }
 button{
     border: none;
@@ -69,4 +67,23 @@ button:hover{
     animation: none;
     background-color: white;
     color: black;
+}
+
+@media (max-width: 600px){
+    .second-screen p{
+        margin-top: 30px;
+    }
+    h1{
+        font-size: 15px;
+        margin: 15px 0;
+    }
+    h2{
+        font-size: 15px;
+    }
+    button{
+        font-size: 20px;
+    }
+    input{
+        width: 100%;
+    }
 }
