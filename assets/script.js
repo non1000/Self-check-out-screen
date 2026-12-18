@@ -111,12 +111,21 @@ link.addEventListener("click", () => {
     const esther = document.createElement("img");
     esther.src = './assets/images/Ciesta.jpg';
     secret.appendChild(esther);
-  } else if(receipt[0].items === "Victorian Child"){
+  } 
+  else if(receipt[0].items === "Victorian Child"){
     secret.hidden = false;
     const vic = document.createElement("img");
     const isMobile = window.matchMedia("(max-width: 600px)").matches;
     vic.src = isMobile ? "./assets/images/victorian child mobile.jpg" : "./assets/images/victorian child pc.jpg";
     secret.appendChild(vic);
+
+  }else if(receipt[0].items === "Happiness"){
+    secret.hidden = false;
+    const joy = document.createElement("img");
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    joy.src = isMobile ? "./assets/images/happiness mobile.jpg" : "./assets/images/happiness pc.png";
+    secret.appendChild(joy);
+
   } else{
       final.hidden = false;
       receipter();
