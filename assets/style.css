@@ -35,6 +35,25 @@ li{
 .second-screen p{
     font-size: 0.5rem;
 }
+
+.container{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+#receipt-box{
+    padding: 50px;
+    background-color: white;
+    color: black;
+    transform: skewX(-10deg);
+    width: 20vw;
+}
+#final-list .row{
+    border-bottom: dotted black 1px;
+    margin-bottom: 10px;
+}
 button{
     border: none;
     font-size: 40px;
@@ -56,7 +75,7 @@ input{
     display: flex;
     justify-content: space-between;
 }
-.total{
+.total, #final-total{
     text-align: right;
     background-color: white;
     color: black;
@@ -89,5 +108,8 @@ button:hover{
     }
     input{
         width: 100%;
+    }
+    #receipt-box{
+        width: 35vw;
     }
 }

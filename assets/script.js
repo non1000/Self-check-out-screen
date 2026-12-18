@@ -4,18 +4,23 @@ const second = document.getElementById("screen-two");
 const list = document.getElementById("suggestion");
 const food = document.getElementById("food-list");
 const total = document.getElementById("total");
-const sound = new Audio('./McDonald’s Beeping Sound Effect  Meme.mp3');
+const summer = document.getElementById("final-total");
+const link = document.getElementById("link");
+const final = document.getElementById("final-screen")
+const lastList = document.getElementById("final-list")
+const tax = document.getElementById("tax")
+const sound = new Audio('./assets/images/McDonald’s Beeping Sound Effect  Meme.mp3');
 let menu = [];
 let receipt = [];
+let wasteRender = [];
 //DECLARATIONS
 fetch("http://127.0.0.1:5000/menu")
   .then((response) => response.json())
-  .catch(() => fetch("menu.json").then((response) => response.json()))
+  .catch(() => fetch("./assets/menu.json").then((response) => response.json()))
   .then((data) => {
     menu = data;
     console.log(menu);
   })
-  .catch((err) => console.error(err));
 
 input.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
@@ -78,10 +83,7 @@ function render() {
     food.appendChild(row);
   });
       total.textContent = "TOTAL $" + sum.toFixed(2);
-      console.log("Receipt before saving:", receipt);
-      sessionStorage.setItem("receipt", JSON.stringify(receipt));
-}
-
+  }
 console.log(receipt);
 
 function addItem(text) {
@@ -99,3 +101,34 @@ document.getElementById("order").addEventListener("click", () => {
   input.focus();
   sound.play()
 });
+
+
+link.addEventListener("click", () => {
+  second.hidden = true;
+  final.hidden = false;
+  receipter();
+})
+
+function receipter(){
+  lastList.innerHTML = "";
+  let sum = 0;
+  receipt.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const name = document.createElement("h2");
+    name.textContent = item.items;
+    const price = document.createElement("h2");
+    price.textContent = Number(item.cost).toFixed(2);
+
+    row.appendChild(name);
+    row.appendChild(price);
+    lastList.appendChild(row);
+    sum += Number(item.cost);
+  });
+  const price = document.createElement("h2");
+  let taxPercentage = (0.5 * sum).toFixed(2);
+  price.textContent = taxPercentage;
+  sum += Number(taxPercentage); 
+  tax.appendChild(price);
+  summer.textContent = "TOTAL $" + sum.toFixed(2);
+}
