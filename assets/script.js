@@ -6,10 +6,14 @@ const food = document.getElementById("food-list");
 const total = document.getElementById("total");
 const summer = document.getElementById("final-total");
 const link = document.getElementById("link");
-const final = document.getElementById("final-screen")
-const lastList = document.getElementById("final-list")
-const tax = document.getElementById("tax")
-const sound = new Audio('./assets/images/McDonald’s Beeping Sound Effect  Meme.mp3');
+const final = document.getElementById("final-screen");
+const secret = document.getElementById("secret-screen");
+const lastList = document.getElementById("final-list");
+const tax = document.getElementById("tax");
+const sound = new Audio(
+  "./assets/images/McDonald’s Beeping Sound Effect  Meme.mp3",
+);
+
 let menu = [];
 let receipt = [];
 let wasteRender = [];
@@ -20,7 +24,7 @@ fetch("http://127.0.0.1:5000/menu")
   .then((data) => {
     menu = data;
     console.log(menu);
-  })
+  });
 
 input.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
@@ -69,21 +73,18 @@ function render() {
     //item here is a new variable used for looping
     const row = document.createElement("div");
     row.className = "row";
-
     const name = document.createElement("h2");
     name.textContent = item.items;
-
-    sum += Number(item.cost);
-
     const price = document.createElement("h2");
     price.textContent = Number(item.cost).toFixed(2);
+    sum += Number(item.cost);
 
     row.appendChild(name);
     row.appendChild(price);
     food.appendChild(row);
   });
-      total.textContent = "TOTAL $" + sum.toFixed(2);
-  }
+  total.textContent = "TOTAL $" + sum.toFixed(2);
+}
 console.log(receipt);
 
 function addItem(text) {
@@ -99,17 +100,23 @@ document.getElementById("order").addEventListener("click", () => {
   first.hidden = true;
   second.hidden = false;
   input.focus();
-  sound.play()
+  sound.play();
 });
-
 
 link.addEventListener("click", () => {
   second.hidden = true;
-  final.hidden = false;
-  receipter();
-})
+  if(receipt[0].items === "Fiesther Rice"){
+    secret.hidden = false;
+    const esther = document.createElement("img");
+    esther.src = './assets/images/Ciesta.jpg';
+    secret.appendChild(esther);
+  } else{
+      final.hidden = false;
+      receipter();
+  }
+});
 
-function receipter(){
+function receipter() {
   lastList.innerHTML = "";
   let sum = 0;
   receipt.forEach((item) => {
@@ -128,7 +135,7 @@ function receipter(){
   const price = document.createElement("h2");
   let taxPercentage = (0.5 * sum).toFixed(2);
   price.textContent = taxPercentage;
-  sum += Number(taxPercentage); 
+  sum += Number(taxPercentage);
   tax.appendChild(price);
   summer.textContent = "TOTAL $" + sum.toFixed(2);
 }
