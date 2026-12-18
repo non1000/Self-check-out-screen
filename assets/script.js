@@ -8,6 +8,7 @@ const summer = document.getElementById("final-total");
 const link = document.getElementById("link");
 const final = document.getElementById("final-screen");
 const secret = document.getElementById("secret-screen");
+const picture = document.getElementById("picture");
 const lastList = document.getElementById("final-list");
 const tax = document.getElementById("tax");
 const sound = new Audio(
@@ -110,6 +111,12 @@ link.addEventListener("click", () => {
     const esther = document.createElement("img");
     esther.src = './assets/images/Ciesta.jpg';
     secret.appendChild(esther);
+  } else if(receipt[0].items === "Victorian Child"){
+    secret.hidden = false;
+    const vic = document.createElement("img");
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    vic.src = isMobile ? "./assets/images/victorian child mobile.jpg" : "./assets/images/victorian child pc.jpg";
+    secret.appendChild(vic);
   } else{
       final.hidden = false;
       receipter();
